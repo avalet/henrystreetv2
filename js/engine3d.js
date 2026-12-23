@@ -250,10 +250,6 @@ const FACADES = {
     file: 'assets/facades/facade_arnotts.jpg', light: 0xffc98a,
     signs: [{ u: 0.5, y: 0.3, w: 10, h: 0.72, bg: '#11352a', fg: '#f3d27a' }]
   },
-  arnotts_xmas: {
-    file: 'assets/facades/facade_arnotts_xmas.jpg', light: 0xffd27a,
-    signs: []
-  },
   penneys: {
     file: 'assets/facades/facade_penneys.jpg', light: 0xdbe9ff,
     signs: [{ u: 0.5, y: 0.266, w: 11, h: 0.8, bg: '#16399a', fg: '#ffffff' }]
@@ -272,7 +268,6 @@ const FACADES = {
 };
 const LEFT_SEQ = [
   { f: 'arnotts', signs: ['ARNOTTS'], flip: false },
-  { f: 'arnotts_xmas', signs: [], flip: false },
   { f: 'georgian', signs: ['DELI & ROLLS', 'PHONE REPAIRS'], flip: false },
   { f: 'stone', signs: ['ILAC CENTRE'], flip: false },
   { f: 'georgian', signs: ['THE CHIPPER', 'BOOKMAKERS'], flip: true }
@@ -681,6 +676,12 @@ function buildFacadeSide(seg, side, entry, segIdx) {
     b.position.set(x, 0.08, 0);
     b.rotation.y = side < 0 ? -Math.PI / 2 : Math.PI / 2;
     seg.add(b);
+    if (entry.f === 'arnotts' && entry.signs[0] === 'ARNOTTS' && assets.arnottsXmasSign) {
+      const xs = assets.arnottsXmasSign.clone(true);
+      xs.position.set(x, 0.08, 0);
+      xs.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      seg.add(xs);
+    }
   } else {
     const fa = assets.facades[entry.f];
     const mat = fa
@@ -2135,6 +2136,7 @@ async function boot() {
     loadGLTF('assets/models/luas_tram.glb'),
     loadGLTF('assets/models/oconnell_intersection.glb'),
     loadGLTF('assets/models/market_stall.glb'),
+    loadGLTF('assets/models/arnotts_xmas_sign.glb'),
     ...facadeKeys.map((k) => loadTex(FACADES[k].file)),
     ...facadeKeys.map((k) => loadGLTF(`assets/models/facade_3d_${k}.glb`)),
     ...PROP_CAST_KEYS.map((k) => loadGLTF(`assets/cast/${k}.glb`)),
@@ -2155,6 +2157,8 @@ async function boot() {
   const luasGltf = baseResults[idx++];
   const oconnellGltf = baseResults[idx++];
   const stallGltf = baseResults[idx++];
+  const arnottsXmasGltf = baseResults[idx++];
+  if (arnottsXmasGltf) assets.arnottsXmasSign = arnottsXmasGltf.scene;
   const facadeTexs = baseResults.slice(idx, idx + facadeKeys.length);
   idx += facadeKeys.length;
   const facade3dGltfs = baseResults.slice(idx, idx + facadeKeys.length);
