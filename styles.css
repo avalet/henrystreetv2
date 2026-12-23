@@ -1,0 +1,688 @@
+/* Henry Street Dash — Gaelic Font × Windows 95 Chrome */
+:root {
+  --win-bg: #008080;
+  --win-face: #c0c0c0;
+  --win-light: #ffffff;
+  --win-hi: #dfdfdf;
+  --win-shadow: #808080;
+  --win-dark: #000000;
+  --win-navy: #000080;
+  --win-azure: #1084d0;
+  --win-text: #000000;
+  --gaelic: 'Uncial Antiqua', 'Georgia', serif;
+  --ui-sans: 'MS Sans Serif', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--win-bg);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  color: var(--win-text);
+  font-family: var(--ui-sans);
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  overflow: hidden;
+}
+
+/* Classic Win95 bevelled outer window frame */
+.win-window {
+  width: min(1160px, 100%);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-light);
+  border-left: 2px solid var(--win-light);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  box-shadow:
+    inset 1px 1px 0 var(--win-hi),
+    inset -1px -1px 0 var(--win-shadow),
+    4px 6px 0 rgba(0, 0, 0, 0.35);
+  padding: 3px;
+}
+
+/* Win95 Titlebar with Gaelic typography */
+.win-titlebar {
+  background: linear-gradient(90deg, var(--win-navy) 0%, var(--win-azure) 100%);
+  color: #ffffff;
+  padding: 3px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.win-title-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--gaelic);
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  text-shadow: 1px 1px 0 #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.win-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  background: #006633;
+  border: 1px solid #fff;
+  font-size: 11px;
+  font-family: var(--ui-sans);
+  flex-shrink: 0;
+}
+
+.win-controls {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.win-ctrl-btn {
+  width: 20px;
+  height: 18px;
+  background: var(--win-face);
+  color: #000;
+  border-top: 2px solid var(--win-light);
+  border-left: 2px solid var(--win-light);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  font-family: var(--ui-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.win-ctrl-btn:active {
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-light);
+  border-bottom: 2px solid var(--win-light);
+}
+
+/* Win95 Classic Menu Strip */
+.win-menubar {
+  display: flex;
+  gap: 12px;
+  padding: 2px 8px 4px;
+  font-family: var(--gaelic);
+  font-size: 12px;
+  color: #000;
+  border-bottom: 1px solid var(--win-shadow);
+  margin-bottom: 3px;
+}
+
+.win-menubar span u {
+  text-decoration: underline;
+}
+
+/* Sunken 3D Viewport Bezel */
+.game-frame {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-light);
+  border-bottom: 2px solid var(--win-light);
+  background: #000;
+  overflow: hidden;
+}
+
+.viewport-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #0b1120;
+  overflow: hidden;
+}
+
+.viewport-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#fxCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Win95 Status Bar HUD underneath viewport */
+.win-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 2px 2px;
+  flex-wrap: wrap;
+}
+
+.status-wells {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.status-well {
+  background: var(--win-face);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-light);
+  border-bottom: 1px solid var(--win-light);
+  padding: 3px 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  min-width: 92px;
+}
+
+.stat-label {
+  font-family: var(--gaelic);
+  font-size: 11px;
+  color: #000080;
+  font-weight: 700;
+}
+
+.stat-value {
+  font-family: var(--ui-sans);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #000;
+}
+
+.stat-value.combo {
+  color: #006400;
+}
+
+.hearts {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.street-pill {
+  font-family: var(--gaelic);
+  font-size: 11px;
+  color: #005a2b;
+  font-weight: 700;
+}
+
+.status-actions {
+  display: flex;
+  gap: 3px;
+}
+
+/* Classic Win95 Tactile Push Button */
+.win-btn {
+  background: var(--win-face);
+  color: #000;
+  font-family: var(--gaelic);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-top: 2px solid var(--win-light);
+  border-left: 2px solid var(--win-light);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  box-shadow: inset 1px 1px 0 var(--win-hi), inset -1px -1px 0 var(--win-shadow);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.win-btn:hover:not(:disabled) {
+  background: #d0d0d0;
+}
+
+.win-btn:active:not(:disabled) {
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-light);
+  border-bottom: 2px solid var(--win-light);
+  box-shadow: inset 1px 1px 0 var(--win-shadow);
+  padding: 6px 11px 4px 13px;
+}
+
+.win-btn:disabled {
+  color: #808080;
+  text-shadow: 1px 1px 0 #fff;
+  cursor: wait;
+}
+
+.win-btn.icon-btn {
+  width: 32px;
+  height: 26px;
+  padding: 0;
+  font-family: var(--ui-sans);
+  font-size: 13px;
+}
+
+.win-btn.punch {
+  background: #141414;
+  color: #fde047;
+  text-shadow: 1px 1px 0 #000;
+  gap: 6px;
+}
+
+.win-btn.punch:hover:not(:disabled) {
+  background: #24201c;
+}
+
+.win-btn.punch.hidden {
+  display: none;
+}
+
+.pint-rack {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pint-svg {
+  width: 16px;
+  height: 24px;
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
+}
+
+.pint-svg.split-g {
+  animation: splitPop 0.35s ease-out;
+}
+
+.pint-more {
+  font-family: var(--ui-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: #fde047;
+}
+
+@keyframes splitPop {
+  0% { transform: scale(1.35) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.win-btn.btn-primary {
+  font-size: 16px;
+  padding: 8px 26px;
+  outline: 1px dotted #000;
+  outline-offset: -5px;
+}
+
+/* Win95 Top Progressive Encounter Discovery Banner (sits cleanly above horizon) */
+.encounter-banner {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  width: min(460px, calc(100% - 20px));
+  background: #ffffe1;
+  border-top: 2px solid var(--win-light);
+  border-left: 2px solid var(--win-light);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.45);
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.encounter-banner.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.enc-title-bar {
+  background: linear-gradient(90deg, var(--win-navy) 0%, var(--win-azure) 100%);
+  color: #ffffff;
+  padding: 2px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.enc-badge {
+  font-family: var(--gaelic);
+  color: #fde047;
+}
+
+.enc-action {
+  background: #ffffe1;
+  color: #800000;
+  padding: 1px 5px;
+  border: 1px solid #000;
+  font-family: var(--ui-sans);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.enc-body {
+  padding: 5px 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-align: center;
+}
+
+.enc-name {
+  font-family: var(--gaelic);
+  font-size: 14px;
+  color: #000080;
+}
+
+.enc-desc {
+  font-family: var(--ui-sans);
+  font-size: 12px;
+  color: #111;
+}
+
+/* Spice Bag Rush Meter (Win95 Progress Bar!) */
+.rush-bar-wrap {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--win-face);
+  border-top: 2px solid var(--win-light);
+  border-left: 2px solid var(--win-light);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.rush-bar-wrap.active {
+  opacity: 1;
+}
+
+.rush-label {
+  font-family: var(--gaelic);
+  font-size: 12px;
+  font-weight: 700;
+  color: #800000;
+}
+
+.rush-track {
+  width: 140px;
+  height: 14px;
+  background: #fff;
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-light);
+  border-bottom: 1px solid var(--win-light);
+  padding: 1px;
+}
+
+.rush-fill {
+  height: 100%;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #000080 0px,
+    #000080 10px,
+    #c0c0c0 10px,
+    #c0c0c0 12px
+  );
+}
+
+/* Win95 Dialog Modal Overlay (Start / Pause / Game Over) */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.42);
+  transition: opacity 0.2s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.win-dialog {
+  width: min(610px, 100%);
+  background: var(--win-face);
+  border-top: 2px solid var(--win-light);
+  border-left: 2px solid var(--win-light);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.5);
+  padding: 3px;
+}
+
+.win-dialog-body {
+  padding: 16px 18px 18px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--gaelic);
+  font-size: 11px;
+  color: #006400;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-family: var(--gaelic);
+  font-size: clamp(26px, 4.2vw, 42px);
+  color: #000080;
+  text-shadow: 1px 1px 0 #ffffff;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  color: #111;
+  font-family: var(--ui-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(95px, 1fr));
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.ctrl-card {
+  background: #dfdfdf;
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-light);
+  border-bottom: 1px solid var(--win-light);
+  padding: 8px 6px;
+}
+
+.kbd {
+  display: inline-block;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-light);
+  border-left: 2px solid var(--win-light);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 4px;
+}
+
+.ctrl-desc {
+  font-family: var(--gaelic);
+  font-size: 11px;
+  color: #000080;
+}
+
+.gameover-stats {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.go-pill {
+  background: #fff;
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-light);
+  border-bottom: 1px solid var(--win-light);
+  padding: 6px 14px;
+  min-width: 90px;
+}
+
+.go-pill strong {
+  display: block;
+  font-family: var(--gaelic);
+  font-size: 18px;
+  color: #000080;
+}
+
+.go-pill span {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #404040;
+}
+
+/* Win95 Bottom Control Dock (Left thumb steer, Right thumb Jump/Duck/Punch!) */
+.control-dock {
+  width: min(1160px, 100%);
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-light);
+  border-left: 2px solid var(--win-light);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.pad-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pad-group {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.pad-left {
+  justify-content: flex-start;
+}
+
+.pad-right {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+.pad-steer,
+.pad-action {
+  touch-action: manipulation;
+}
+
+.legend {
+  font-family: var(--ui-sans);
+  font-size: 11px;
+  color: #111;
+  background: #dfdfdf;
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-light);
+  border-bottom: 1px solid var(--win-light);
+  padding: 4px 8px;
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  .controls-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .win-title-left {
+    font-size: 12px;
+  }
+  .pad-row {
+    align-items: stretch;
+  }
+  .pad-steer,
+  .pad-action {
+    padding: 12px 10px;
+    font-size: 12px;
+    min-height: 46px;
+  }
+  .pad-right {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 5px;
+  }
+  .pad-right .punch {
+    grid-column: span 2;
+  }
+}
