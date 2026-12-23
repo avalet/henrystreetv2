@@ -2133,7 +2133,7 @@ async function boot() {
     ...facadeKeys.map((k) => loadTex(FACADES[k].file)),
     ...facadeKeys.map((k) => loadGLTF(`assets/models/facade_3d_${k}.glb`)),
     ...PROP_CAST_KEYS.map((k) => loadGLTF(`assets/cast/${k}.glb`)),
-    ...INITIAL_HUMAN_KEYS.map((k) => loadGLTF(`assets/humans/${k}.glb`))
+    ...INITIAL_HUMAN_KEYS.map((k) => loadGLTF(`assets/humans/${k}.glb?v=walk2`))
   ]);
 
   let idx = 0;
