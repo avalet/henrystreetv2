@@ -1036,7 +1036,7 @@ const OBSTACLE_TYPES = {
   dublin_shopper: { id: 'dublin_shopper', quote: '"ONLY WENT IN FOR SOCKS!"', kind: 'punchable', badgeColor: '#0284c7', mover: false },
   cafe_girl: { id: 'cafe_girl', quote: '"MIND ME FLAT WHITE!"', kind: 'punchable', badgeColor: '#d97706', mover: true },
   tracksuit_lad: { id: 'tracksuit_lad', quote: '"YUP BRO!"', kind: 'punchable', badgeColor: '#94a3b8', mover: true },
-  gaa_pub_fan: { id: 'gaa_pub_fan', quote: '"UP THE DUBS!"', kind: 'punchable', badgeColor: '#22c55e', mover: true },
+  gaa_pub_fan: { id: 'gaa_pub_fan', quote: '"MAYO FOR SAM!"', kind: 'punchable', badgeColor: '#dc2626', mover: true },
   nightout_crew: { id: 'nightout_crew', quote: '"OUTTA ME WAY HUN!"', kind: 'punchable', badgeColor: '#ec4899', mover: true },
   delivery_ebike: { id: 'delivery_ebike', quote: '"DELIVEROO! COMING THROUGH!"', kind: 'punchable', badgeColor: '#14b8a6', mover: true, fast: true },
   busker_musician: { id: 'busker_musician', quote: '"♪ GALWAY GIRL ♪"', kind: 'low', badgeColor: '#38bdf8', mover: false },
@@ -1057,7 +1057,7 @@ const INTRO_SCHEDULE = [
   { at: 22, id: 'tracksuit_lad', types: ['tracksuit_lad'], name: 'Irish Yup Bros Crew', action: 'MAY SIDESTEP • PUNCH (F)', desc: 'Grey Nike Tech Fleece tracksuits & fluffy fades — whole crew walking together!' },
   { at: 50, id: 'seagull_eating', types: ['seagull_eating'], name: 'Chip-Eating Seagull', action: 'JUMP (↑ / SPACE)', desc: 'Pecking chips on the pavement — leap right over.' },
   { at: 78, id: 'busker_musician', types: ['busker_musician'], name: 'Henry St Busker', action: 'WEAVE / JUMP', desc: 'Strumming guitar with amp & coin case.' },
-  { at: 110, id: 'gaa_pub_fan', types: ['gaa_pub_fan'], name: 'GAA Fan w/ Pint', action: 'WEAVE / PUNCH (F)', desc: 'Mind the Guinness! May sway sideways.' },
+  { at: 110, id: 'gaa_pub_fan', types: ['gaa_pub_fan'], name: 'Mayo GAA Fan', action: 'WEAVE / PUNCH (F)', desc: 'Green & red on Henry Street — Mayo for Sam! May sway sideways.' },
   { at: 145, id: 'delivery_ebike', types: ['delivery_ebike'], name: 'Deliveroo E-Bike', action: 'DODGE / PUNCH (F)', desc: 'Black rain suit, hood & mask — fast & weaving!' },
   { at: 180, id: 'seagull_fly', types: ['seagull_fly'], name: 'Dive-Bombing Seagull', action: 'DUCK (↓) / PUNCH (F)', desc: 'Swooping at head height after your pints!' },
   { at: 215, id: 'nightout_crew', types: ['nightout_crew'], name: 'Dublin Night-Out Crew', action: 'WEAVE / PUNCH (F)', desc: 'Unpredictable movers on Henry Street!' },
@@ -2103,7 +2103,7 @@ async function preloadRemainingHumans() {
   for (let i = 0; i < LAZY_HUMAN_KEYS.length; i += 3) {
     const batch = LAZY_HUMAN_KEYS.slice(i, i + 3);
     await Promise.all(batch.map(async (key) => {
-      const gltf = await loadGLTF(`assets/humans/${key}.glb`);
+      const gltf = await loadGLTF(`assets/humans/${key}.glb?v=mayo1`);
       if (gltf) {
         assets.humans[key] = gltf;
         if (key.startsWith('crowd_') && (!LOW || crowd.length < 7)) {
