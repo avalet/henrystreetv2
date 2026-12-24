@@ -2109,7 +2109,7 @@ async function preloadRemainingHumans() {
   for (let i = 0; i < LAZY_HUMAN_KEYS.length; i += 3) {
     const batch = LAZY_HUMAN_KEYS.slice(i, i + 3);
     await Promise.all(batch.map(async (key) => {
-      const gltf = await loadGLTF(`assets/humans/${key}.glb?v=mayo1`);
+      const gltf = await loadGLTF(`assets/humans/${key}.glb?v=mayo2`);
       if (gltf) {
         assets.humans[key] = gltf;
         if (key.startsWith('crowd_') && (!LOW || crowd.length < 7)) {
@@ -2140,7 +2140,7 @@ async function boot() {
     ...facadeKeys.map((k) => loadTex(FACADES[k].file)),
     ...facadeKeys.map((k) => loadGLTF(`assets/models/facade_3d_${k}.glb`)),
     ...PROP_CAST_KEYS.map((k) => loadGLTF(`assets/cast/${k}.glb`)),
-    ...INITIAL_HUMAN_KEYS.map((k) => loadGLTF(`assets/humans/${k}.glb?v=walk2`))
+    ...INITIAL_HUMAN_KEYS.map((k) => loadGLTF(`assets/humans/${k}.glb?v=walk3`))
   ]);
 
   let idx = 0;
